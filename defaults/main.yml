@@ -3,4 +3,6 @@
 libvirt__install: False
 libvirt__configure: False
 libvirt__uri: "qemu:///system"
+libvirt__netname: noname
+libvirt__defaultnet: noname
 ...
