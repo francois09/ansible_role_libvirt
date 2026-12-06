@@ -54,6 +54,14 @@
   register: net_status
   ignore_errors: yes
 
+- name: Prepare XML file
+  template:
+    src: bridge.xml
+    dest: "/tmp/{{ libvirt__netname }}"
+
+# To update dhcp hosts, use:
+# virsh net-update default add ip-dhcp-host '<host mac="52:54:00:6c:3c:01" name="guestname" ip="192.168.122.4"/>'
+
 - name: Configure {{ libvirt__netname }} network
   virt_net:
     command: define
