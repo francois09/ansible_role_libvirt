@@ -3,5 +3,13 @@
   <forward mode='nat'/>
   <bridge name='{{ libvirt__network.nic }}' stp='on' delay='0'/>
   <ip address='{{ libvirt__network.gateway }}' netmask='{{ libvirt__network.netmask }}'>
+    <dhcp>
+      <range start='{{ libvirt__network.dhcp_start }}' end='{{ libvirt__network.dhcp_end }}'/>
+{% if libvirt__network.dhcp_lease is defined %}
+{%   for l in libvirt__network.dhcp_lease %}
+      <host mac='{{ l.mac }}' name='{{ l.name }}' ip='{{ l.ip }}'/>
+{%   endfor %}
+{% endif %}
+    </dhcp>
   </ip>
 </network>
